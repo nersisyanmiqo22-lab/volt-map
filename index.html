@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volt Map — Էլեկտրամոբիլների լիցքավորման ցանց</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#"><span class="logo">ϟ</span> Volt <b>Map</b></a>
+      <nav>
+        <button class="active" data-page="Map">Քարտեզ</button>
+        <button data-page="Stations">Կայաններ</button>
+        <button data-page="How it works">Ինչպես է աշխատում</button>
+        <button data-page="For businesses">Բիզնեսի համար</button>
+      </nav>
+      <div class="account">
+        <button id="language">HY ▾</button>
+        <button class="primary" id="signin">Մուտք</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow"><i></i> ԼԻՑՔԱՎՈՐՄԱՆ ՑԱՆՑ</div>
+        <h1>Գտեք Ձեր հաջորդ լիցքավորումը</h1>
+        <p>Բացահայտեք էլեկտրամոբիլների լիցքավորման կայանները Ձեր մոտակայքում։</p>
+      </div>
+      <form id="search">
+        <span class="magnify"></span>
+        <input aria-label="Որոնել քաղաք կամ հասցե" placeholder="Որոնել քաղաք կամ հասցե">
+        <button class="primary">Որոնել</button>
+      </form>
+    </div>
+
+    <div class="layout">
+      <section class="map" aria-label="Իրական լիցքավորման կայանների քարտեզ">
+        <div id="mapart"></div>
+        <div id="pins"></div>
+
+        <div class="maptools">
+          <button id="filters">☷   Ֆիլտրեր</button>
+          <button id="city">♧   Երևան</button>
+          <button id="gps">◎   Իմ տեղը</button>
+        </div>
+
+        <div id="filterpanel" hidden>
+          <strong>Ֆիլտրել կայանները</strong>
+          <label>Միակցիչ
+            <select id="connector">
+              <option value="">Բոլոր միակցիչները</option>
+              <option>CCS</option>
+              <option>Type 2</option>
+              <option>CHAdeMO</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="available"> Միայն ազատ տեղերով</label>
+          <button id="reset">Մաքրել ֆիլտրերը</button>
+        </div>
+
+        <div class="zoom">
+          <button id="plus" aria-label="Մոտեցնել">+</button>
+          <button id="minus" aria-label="Հեռացնել">−</button>
+          <button id="locate" aria-label="Վերականգնել քարտեզի տեսքը">⌖</button>
+        </div>
+
+        <div class="legend">
+          <span><i></i> Ազատ կայան</span>
+          <small>OpenStreetMap · VoltMap</small>
+        </div>
+      </section>
+
+      <aside>
+        <div class="asidehead">
+          <h2>Մոտակա կայաններ</h2>
+          <span id="count"></span>
+        </div>
+        <p class="muted">Դասավորված ըստ հեռավորության</p>
+        <div id="cards"></div>
+      </aside>
+    </div>
+
+    <footer>ϟ   <strong>Ուղիղ հասանելիություն</strong> · Լիցքավորման տեղեկատվությունը մեկ հայացքով</footer>
+  </main>
+
+  <dialog id="dialog">
+    <button class="close" aria-label="Փակել">×</button>
+    <div id="dialogcontent"></div>
+  </dialog>
+
+  <div id="notice" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
